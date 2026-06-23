@@ -1,0 +1,6 @@
+{
+  "name": "Queue Cure '26",
+  "description": "A real-time clinic queue management system featuring receptionist control and public patient waiting room screens synced via WebSockets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
