@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@keyframes progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.animate-progress-bar {
+  animation: progress 4s linear;
+}
+
+/* Print Overrides for thermal ticket slips */
+@media print {
+  html, body {
+    background-color: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body > * {
+    display: none !important;
+  }
+  /* Unhide the modal container so its children (the slip) are visible */
+  #print-slip-modal-container {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: white !important;
+    backdrop-filter: none !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    z-index: 9999 !important;
+  }
+  /* Unhide the direct slip wrapper parent (the white card) */
+  #print-slip-modal-container > div {
+    display: block !important;
+    background: white !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    width: 78mm !important;
+  }
+  #printable-slip-wrapper {
+    display: block !important;
+    position: relative !important;
+    left: auto !important;
+    top: 10px !important;
+    transform: none !important;
+    width: 78mm !important; /* Ideal standard thermal receipt */
+    box-shadow: none !important;
+    border: none !important;
+    background: white !important;
+  }
+  #printable-slip-wrapper * {
+    color: #000000 !important;
+    font-family: monospace !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
